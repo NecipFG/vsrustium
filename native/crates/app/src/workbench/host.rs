@@ -143,8 +143,9 @@ impl Workbench {
                     #[cfg(test)]
                     tests::open_request_window(request, cx);
                     let in_flight = cx.default_global::<RelaunchesInFlight>();
-                    in_flight.0 = in_flight.0.saturating_sub(1);
+                    in_flight.0 -= 1;
                     if in_flight.0 == 0 {
+                        // GPUI has no quit mode getter; `app` never sets one, so Default is the mode to restore.
                         cx.set_quit_mode(gpui::QuitMode::Default);
                         if cfg!(not(target_os = "macos")) && cx.windows().is_empty() {
                             cx.quit();
